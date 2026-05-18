@@ -101,7 +101,7 @@ async def usage_endpoint(context: AuthContext = Depends(get_current_auth_context
         if status_code not in usage_by_endpoint[endpoint]["status_codes"]:
             usage_by_endpoint[endpoint]["status_codes"][status_code] = 0
         else:
-            usage_by_endpoint[endpoint]["status_codes"][status_code] = 1
+            usage_by_endpoint[endpoint]["status_codes"][status_code] += 1
     
     return {
         "organization_id": str(context.organization_id),
