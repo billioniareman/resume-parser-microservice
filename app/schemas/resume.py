@@ -49,6 +49,7 @@ class CertificationItem(BaseModel):
 
 # Main response schema
 class ParseResponse(BaseModel):
+    candidate_name: Optional[str] = None
     personal_info: PersonalInfo = Field(default_factory=PersonalInfo)
     education: List[EducationItem] = Field(default_factory=list)
     experience: List[ExperienceItem] = Field(default_factory=list)
