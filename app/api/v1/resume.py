@@ -10,7 +10,7 @@ from app.services.embedding import generate_embedding
 from app.services.matching import match_job_description
 from app.services.parser import parse_resume
 from app.services.resumes import create_parsed_resume, get_parsed_resume
-from app.db.models import UsageLog
+from app.db.models import ParsedResume, UsageLog
 
 router = APIRouter(tags=["resume"])
 
@@ -101,7 +101,7 @@ async def usage_endpoint(context: AuthContext = Depends(get_current_auth_context
         if status_code not in usage_by_endpoint[endpoint]["status_codes"]:
             usage_by_endpoint[endpoint]["status_codes"][status_code] = 0
         else:
-            usage_by_endpoint[endpoint]["status_codes"][status_code] = 1
+            usage_by_endpoint[endpoint]["status_codes"][status_code] += 1
     
     return {
         "organization_id": str(context.organization_id),
