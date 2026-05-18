@@ -10,7 +10,7 @@ from app.services.embedding import generate_embedding
 from app.services.matching import match_job_description
 from app.services.parser import parse_resume
 from app.services.resumes import create_parsed_resume, get_parsed_resume
-from app.db.models import UsageLog
+from app.db.models import ParsedResume, UsageLog
 
 router = APIRouter(tags=["resume"])
 
