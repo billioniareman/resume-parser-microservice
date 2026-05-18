@@ -1,0 +1,131 @@
+  # Resume Parser Microservice – Detailed Implementation Plan
+
+## Goal Description
+
+Build a **centralized, scalable, API‑first Resume Intelligence Microservice** as described in the provided architecture blueprint. The service will expose robust parsing, skill/experience/education intelligence, and semantic embeddings for downstream hiring platforms. It will be **Python/FastAPI**, store structured data in **PostgreSQL with pgvector**, and support **API‑Key, OAuth2, and JWT** authentication. The microservice will provide **immediate synchronous responses** for parsing requests while being containerised for **Docker/Kubernetes on‑prem** deployment.
+
+---
+## User Review Required
+
+> [!IMPORTANT]
+> Review the technology choices, API surface, and deployment model below. Confirm any constraints (e.g., specific PostgreSQL version, existing CI/CD pipelines) before we start scaffolding.
+
+---
+## Open Questions (answered)
+
+- **Language Preference** – Python/FastAPI ✅
+- **Vector Store** – PostgreSQL with pgvector ✅
+- **Authentication** – API keys, OAuth2, JWT ✅
+- **Async Processing** – Immediate sync results (still using background workers for heavy OCR fallback) ✅
+- **Deployment Target** – Docker/Kubernetes on‑prem ✅
+
+---
+## Proposed Changes & Roadmap
+
+### 1. Project Scaffold (Week 1)
+- Create a new FastAPI project under `c:\Users\Admin\Desktop\supersourcing\ai-resume-parser`.
+- Directory layout (mirrors blueprint section *18. Recommended Project Structure*):
+  ```
+  resume-service/
+  ├─ api/                # FastAPI routers
+  ├─ auth/               # API‑Key, JWT, OAuth2 utilities
+  ├─ parser/             # High‑level parsing orchestration
+  ├─ extractor/          # PDF/DOCX/Tesseract extraction
+  ├─ taxonomy/           # Skill taxonomy engine
+  ├─ embeddings/         # Embedding generation (OpenAI / Sentence‑Transformers)
+  ├─ workers/            # Celery workers (OCR fallback, heavy LLM calls)
+  ├─ db/                 # SQLAlchemy models + Alembic migrations
+  ├─ schemas/            # Pydantic response/request schemas
+  ├─ storage/            # MinIO client (local) / S3 config
+  ├─ monitoring/         # Prometheus metrics, health checks
+  ├─ utils/              # Shared helpers
+  └─ tests/              # Pytest suite
+  ```
+- Add `pyproject.toml` (or `requirements.txt`) with core deps:
+  `fastapi`, `uvicorn[standard]`, `sqlalchemy[asyncio]`, `asyncpg`, `pgvector`, `pydantic`, `python-multipart`, `python-jose[cryptography]`, `redis`, `celery`, `tesseract-ocr`, `pdfplumber`, `python-docx`, `sentence-transformers`, `groq`, `loguru`.
+- Write a **Dockerfile** (Python 3.12‑slim) and a **docker‑compose.yml** that brings up:
+  - `api` (FastAPI uvicorn)
+  - `postgres` (with `pgvector` extension)
+  - `redis`
+  - `minio` (local object storage)
+  - `celery` worker
+
+### 2. Core Database & Vector Store (Week 2)
+- Define PostgreSQL schema (tables from blueprint *10. Database Design*): `organizations`, `users`, `api_keys`, `resume_requests`, `parsed_resumes`, `skill_taxonomy`, `usage_logs`.
+- Add `pgvector` column `embedding vector(1536)` to `parsed_resumes` for semantic search.
+- Use **SQLAlchemy async** models + **Alembic** migrations.
+
+### 3. Authentication & Authorization (Week 2)
+- Implement **API‑Key** header validation (`X-API-Key`). Store keys in `api_keys` table with org/scopes.
+- Add **OAuth2 password flow** with JWT using `python-jose`. Include scopes for `read`, `write`, `admin`.
+- Middleware for **tenant isolation** – each request resolves organization from API‑Key/JWT and enforces row‑level security via SQL filters.
+
+### 4. Extraction Layer (Week 3)
+-  - Use `pdfplumber` + `pymupdf4llm` for PDFs.
+-  - Use `python-docx` for DOCX.
+- **OCR Fallback**:
+  - Detect if PDF has no extractable text → push job to Celery worker that runs `tesseract` on page images, stores interim text.
+- **Section Segmentation** – simple rule‑based regex to split into *Contact, Summary, Experience, Education, Skills, Projects*.
+
+### 5. AI‑Hybrid Extraction Pipeline (Week 4)
+- **Rule‑Based + NER**:
+  - Use spaCy models for entities (PERSON, ORG, DATE, etc.).
+- **LLM Refinement** (optional, configurable): call OpenAI `gpt‑4o‑mini` to polish extracted sections when a flag `use_llm=True` is sent.
+- **Skill Taxonomy Engine** (Section 6.5):
+  - Load taxonomy JSON (can be seeded from a CSV of common skills). Provide API to add aliases/categories.
+  - Normalise extracted skill strings against taxonomy.
+- **Experience Builder** (Section 6.7): compute duration, seniority, gaps.
+- **Embedding Service** (Section 6.8): generate embeddings via OpenAI or local `sentence‑transformers` and store in pgvector.
+
+### 6. API Layer (Week 5)
+- **Router `v1/resume.py`** with endpoints:
+  - `POST /v1/parse` – multipart file upload, returns parsed JSON synchronously (if OCR needed, returns `202 Accepted` with job ID and webhook URL).
+  - `GET /v1/resume/{id}` – fetch stored JSON.
+  - `POST /v1/match` – accept JD text, return top‑N similar resumes (vector similarity query).
+  - `POST /v1/embedding` – generate embedding for arbitrary text (utility endpoint).
+  - `GET /v1/usage` – organisation‑level usage stats.
+- **Rate limiting** via `slowapi` or NGINX limit‑req.
+- **OpenAPI docs** automatically generated – include security schemes for API‑Key & JWT.
+
+### 7. Monitoring, Logging & Observability (Week 5)
+- **Loguru** for structured logs; ship to ELK via Filebeat (configurable).
+- **Prometheus exporter** (`uvicorn[standard]` provides metrics; add custom metrics for parsing time, OCR failures, LLM token usage).
+- **Health endpoint** (`/healthz`).
+- **Grafana dashboards** (CPU, memory, queue length, request latency).
+
+### 8. CI/CD & Deployment (Week 6)
+- **GitHub Actions** workflow:
+  - Lint (`ruff`), type‑check (`mypy`), tests (`pytest`).
+  - Build Docker image, push to internal registry.
+  - Deploy to on‑prem Kubernetes cluster (Helm chart provided).
+- Helm chart values for:
+  - `replicaCount`, `resources`, `autoscaling`, `ingress` (NGINX), `secret` handling for DB credentials, JWT secret, API‑Key master secret.
+
+### 9. Testing Strategy
+- **Unit tests** for each module (extractor, taxonomy, embeddings).
+- **Integration tests** using `httpx` to POST a sample resume and assert JSON schema compliance.
+- **Contract tests** for OpenAPI spec.
+- **Load test** with Locust (simulate 100 concurrent parses).
+
+### 10. Documentation & Developer Experience
+- README with quick‑start (`docker compose up --build`), API usage examples (cURL), Swagger UI URL.
+- Postman collection generated from OpenAPI.
+- Architecture diagram (adapted from PDF) in `docs/architecture.svg`.
+
+---
+## Verification Plan
+
+### Automated
+- Run `pytest` – target 90% coverage.
+- Execute `pytest --cov-report=xml` and ensure coverage threshold.
+- CI pipeline must pass lint, type‑check, tests.
+
+### Manual
+- Start the stack locally, POST a multi‑page PDF resume, verify JSON contains:
+  - `candidate_name`, `emails`, `phones`, `skills` (raw + `normalized_skills`), `experience` array with `duration_months`, `education` entries, `embedding_id`.
+- Perform a similarity search via `/v1/match` and ensure relevant results.
+- Confirm API‑Key and JWT protected endpoints reject unauthenticated calls.
+- Check Prometheus metrics for request latency and queue depth.
+
+---
+*Once you confirm the above plan (or provide any adjustments), we will start scaffolding the repository and implement the components step‑by‑step.*

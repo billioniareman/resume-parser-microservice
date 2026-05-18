@@ -1,0 +1,552 @@
+{
+  "programming_languages": [
+    {
+      "skill": "Python",
+      "aliases": ["Python 3", "Python3", "py", "python programming"]
+    },
+    {
+      "skill": "JavaScript",
+      "aliases": ["JS", "Javascript", "ES6", "ES2020", "Node.js", "nodejs"]
+    },
+    {
+      "skill": "TypeScript",
+      "aliases": ["TS", "Typescript"]
+    },
+    {
+      "skill": "Java",
+      "aliases": ["Java SE", "Java EE", "JDK"]
+    },
+    {
+      "skill": "C#",
+      "aliases": ["C Sharp", "CSharp", ".NET"]
+    },
+    {
+      "skill": "C++",
+      "aliases": ["CPlusPlus", "cpp"]
+    },
+    {
+      "skill": "Go",
+      "aliases": ["Golang", "go language"]
+    },
+    {
+      "skill": "Rust",
+      "aliases": ["rustlang"]
+    },
+    {
+      "skill": "PHP",
+      "aliases": ["php programming"]
+    },
+    {
+      "skill": "Ruby",
+      "aliases": ["ruby on rails", "rails"]
+    },
+    {
+      "skill": "Swift",
+      "aliases": ["swift programming", "ios development"]
+    },
+    {
+      "skill": "Kotlin",
+      "aliases": ["kotlin for android"]
+    },
+    {
+      "skill": "SQL",
+      "aliases": ["Structured Query Language", "postgresql", "mysql", "sql server"]
+    },
+    {
+      "skill": "R",
+      "aliases": ["R programming", "R language"]
+    },
+    {
+      "skill": "Scala",
+      "aliases": ["scala programming"]
+    }
+  ],
+  "frameworks": [
+    {
+      "skill": "React",
+      "aliases": ["React.js", "ReactJS", "React Native", "ReactJS"]
+    },
+    {
+      "skill": "Vue.js",
+      "aliases": ["Vue", "VueJS", "Nuxt.js"]
+    },
+    {
+      "skill": "Angular",
+      "aliases": ["AngularJS", "Angular 2", "Angular 2+", "Angular 4", "Angular 5", "Angular 6", "Angular 7", "Angular 8", "Angular 9", "Angular 10", "Angular 11", "Angular 12", "Angular 13", "Angular 14"]
+    },
+    {
+      "skill": "Django",
+      "aliases": ["Django REST", "Django REST Framework", "DRF"]
+    },
+    {
+      "skill": "Flask",
+      "aliases": ["Flask framework"]
+    },
+    {
+      "skill": "FastAPI",
+      "aliases": ["fastapi framework"]
+    },
+    {
+      "skill": "Spring Boot",
+      "aliases": ["Spring", "Spring Framework", "Spring MVC"]
+    },
+    {
+      "skill": "Express.js",
+      "aliases": ["Express", "Node Express"]
+    },
+    {
+      "skill": "NestJS",
+      "aliases": ["nest", "nestjs framework"]
+    },
+    {
+      "skill": "Next.js",
+      "aliases": ["Next", "NextJS"]
+    },
+    {
+      "skill": "Laravel",
+      "aliases": ["laravel php"]
+    },
+    {
+      "skill": "Rails",
+      "aliases": ["Ruby on Rails", "RoR"]
+    },
+    {
+      "skill": "ASP.NET",
+      "aliases": ["ASP.NET Core", "dotnet core"]
+    }
+  ],
+  "databases": [
+    {
+      "skill": "PostgreSQL",
+      "aliases": ["postgres", "postgresql database", "pg"]
+    },
+    {
+      "skill": "MySQL",
+      "aliases": ["mysql database"]
+    },
+    {
+      "skill": "MongoDB",
+      "aliases": ["mongo", "nosql", "document database"]
+    },
+    {
+      "skill": "Redis",
+      "aliases": ["redis cache", "caching"]
+    },
+    {
+      "skill": "Elasticsearch",
+      "aliases": ["elastic", "elasticsearch search"]
+    },
+    {
+      "skill": "SQLite",
+      "aliases": ["sqlite database"]
+    },
+    {
+      "skill": "Oracle",
+      "aliases": ["oracle database"]
+    },
+    {
+      "skill": "Microsoft SQL Server",
+      "aliases": ["MSSQL", "SQL Server"]
+    },
+    {
+      "skill": "Cassandra",
+      "aliases": ["cassandra database", "nosql database"]
+    },
+    {
+      "skill": "DynamoDB",
+      "aliases": ["amazon dynamodb", "aws dynamodb"]
+    }
+  ],
+  "cloud_platforms": [
+    {
+      "skill": "AWS",
+      "aliases": ["Amazon Web Services", "Amazon AWS", "EC2", "S3", "Lambda", "RDS", "IAM"]
+    },
+    {
+      "skill": "Azure",
+      "aliases": ["Microsoft Azure", "Azure Cloud", "Azure Services"]
+    },
+    {
+      "skill": "Google Cloud Platform",
+      "aliases": ["GCP", "Google Cloud", "GKE", "BigQuery"]
+    },
+    {
+      "skill": "Docker",
+      "aliases": ["containerization", "docker containers", "docker compose"]
+    },
+    {
+      "skill": "Kubernetes",
+      "aliases": ["k8s", "k8s orchestration", "container orchestration"]
+    },
+    {
+      "skill": "Terraform",
+      "aliases": ["infrastructure as code", "IaC", "terraform configuration"]
+    },
+    {
+      "skill": "Ansible",
+      "aliases": ["configuration management", "ansible automation"]
+    },
+    {
+      "skill": "Vercel",
+      "aliases": ["vercel deployment"]
+    },
+    {
+      "skill": "Heroku",
+      "aliases": ["heroku platform"]
+    },
+    {
+      "skill": "DigitalOcean",
+      "aliases": ["digital ocean", "DO"]
+    }
+  ],
+  "tools_and_devops": [
+    {
+      "skill": "Git",
+      "aliases": ["git version control", "github", "gitlab", "bitbucket"]
+    },
+    {
+      "skill": "CI/CD",
+      "aliases": ["continuous integration", "continuous deployment", "jenkins", "github actions", "gitlab ci", "circleci", "travis ci"]
+    },
+    {
+      "skill": "Linux",
+      "aliases": ["linux administration", "unix", "bash scripting", "shell scripting"]
+    },
+    {
+      "skill": "Jira",
+      "aliases": ["atlassian jira", "project management"]
+    },
+    {
+      "skill": "Confluence",
+      "aliases": ["atlassian confluence", "documentation"]
+    },
+    {
+      "skill": "Slack",
+      "aliases": ["slack communication"]
+    },
+    {
+      "skill": "Postman",
+      "aliases": ["api testing", "postman collections"]
+    },
+    {
+      "skill": "Swagger",
+      "aliases": ["openapi", "api documentation"]
+    },
+    {
+      "skill": "Webpack",
+      "aliases": ["webpack bundler", "module bundler"]
+    },
+    {
+      "skill": "Babel",
+      "aliases": ["babel transpiler"]
+    },
+    {
+      "skill": "npm",
+      "aliases": ["node package manager", "yarn", "pnpm"]
+    },
+    {
+      "skill": "Gradle",
+      "aliases": ["gradle build tool"]
+    },
+    {
+      "skill": "Maven",
+      "aliases": ["maven build tool"]
+    }
+  ],
+  "data_science": [
+    {
+      "skill": "Machine Learning",
+      "aliases": ["ML", "machine learning algorithms", "ml models"]
+    },
+    {
+      "skill": "Deep Learning",
+      "aliases": ["DL", "neural networks", "deep neural networks"]
+    },
+    {
+      "skill": "TensorFlow",
+      "aliases": ["tensorflow framework", "tf"]
+    },
+    {
+      "skill": "PyTorch",
+      "aliases": ["pytorch framework", "torch"]
+    },
+    {
+      "skill": "Scikit-learn",
+      "aliases": ["sklearn", "scikit"]
+    },
+    {
+      "skill": "Pandas",
+      "aliases": ["pandas dataframe", "data analysis"]
+    },
+    {
+      "skill": "NumPy",
+      "aliases": ["numpy arrays", "numerical computing"]
+    },
+    {
+      "skill": "Matplotlib",
+      "aliases": ["data visualization", "plotting"]
+    },
+    {
+      "skill": "Natural Language Processing",
+      "aliases": ["NLP", "text mining", "text processing"]
+    },
+    {
+      "skill": "Computer Vision",
+      "aliases": ["CV", "image processing", "image recognition"]
+    },
+    {
+      "skill": "Data Engineering",
+      "aliases": ["data pipelines", "etl", "data warehousing"]
+    },
+    {
+      "skill": "Apache Spark",
+      "aliases": ["spark", "big data processing"]
+    },
+    {
+      "skill": "Hadoop",
+      "aliases": ["hadoop ecosystem", "big data"]
+    }
+  ],
+  "soft_skills": [
+    {
+      "skill": "Communication",
+      "aliases": ["verbal communication", "written communication", "interpersonal skills"]
+    },
+    {
+      "skill": "Leadership",
+      "aliases": ["team leadership", "leading teams", "management"]
+    },
+    {
+      "skill": "Problem Solving",
+      "aliases": ["analytical thinking", "critical thinking", "problem-solving"]
+    },
+    {
+      "skill": "Teamwork",
+      "aliases": ["collaboration", "team collaboration", "working in teams"]
+    },
+    {
+      "skill": "Time Management",
+      "aliases": ["prioritization", "meeting deadlines"]
+    },
+    {
+      "skill": "Adaptability",
+      "aliases": ["flexible", "adaptable", "learning quickly"]
+    },
+    {
+      "skill": "Project Management",
+      "aliases": ["project planning", "agile", "scrum", "kanban"]
+    },
+    {
+      "skill": "Mentoring",
+      "aliases": ["coaching", "mentoring junior developers"]
+    },
+    {
+      "skill": "Presentation Skills",
+      "aliases": ["public speaking", "presenting"]
+    },
+    {
+      "skill": "Negotiation",
+      "aliases": ["negotiating", "conflict resolution"]
+    }
+  ],
+  "testing": [
+    {
+      "skill": "Unit Testing",
+      "aliases": ["unittest", "unit tests", "test driven development", "tdd"]
+    },
+    {
+      "skill": "Integration Testing",
+      "aliases": ["integration tests", "api testing"]
+    },
+    {
+      "skill": "E2E Testing",
+      "aliases": ["end to end testing", "e2e tests"]
+    },
+    {
+      "skill": "Jest",
+      "aliases": ["jest testing framework"]
+    },
+    {
+      "skill": "Pytest",
+      "aliases": ["pytest framework"]
+    },
+    {
+      "skill": "Selenium",
+      "aliases": ["selenium webdriver", "browser automation"]
+    },
+    {
+      "skill": "Cypress",
+      "aliases": ["cypress testing", "e2e testing"]
+    },
+    {
+      "skill": "JUnit",
+      "aliases": ["junit testing"]
+    },
+    {
+      "skill": "TestNG",
+      "aliases": ["testng framework"]
+    },
+    {
+      "skill": "Mockito",
+      "aliases": ["mocking framework"]
+    }
+  ],
+  "mobile_development": [
+    {
+      "skill": "React Native",
+      "aliases": ["reactnative", "cross platform mobile"]
+    },
+    {
+      "skill": "Flutter",
+      "aliases": ["flutter development", "dart"]
+    },
+    {
+      "skill": "iOS Development",
+      "aliases": ["iphone development", "ipad development", "swift ios"]
+    },
+    {
+      "skill": "Android Development",
+      "aliases": ["android app development", "android studio"]
+    },
+    {
+      "skill": "Xamarin",
+      "aliases": ["xamarin forms"]
+    },
+    {
+      "skill": "Ionic",
+      "aliases": ["ionic framework"]
+    }
+  ],
+  "frontend_libraries": [
+    {
+      "skill": "Redux",
+      "aliases": ["redux state management", "react redux"]
+    },
+    {
+      "skill": "jQuery",
+      "aliases": ["jquery library"]
+    },
+    {
+      "skill": "Bootstrap",
+      "aliases": ["bootstrap css", "twitter bootstrap"]
+    },
+    {
+      "skill": "Tailwind CSS",
+      "aliases": ["tailwind", "tailwindcss"]
+    },
+    {
+      "skill": "SASS",
+      "aliases": ["scss", "sass css"]
+    },
+    {
+      "skill": "Material UI",
+      "aliases": ["MUI", "material design"]
+    },
+    {
+      "skill": "Ant Design",
+      "aliases": ["antd", "ant design"]
+    },
+    {
+      "skill": "Three.js",
+      "aliases": ["threejs", "3d graphics", "webgl"]
+    },
+    {
+      "skill": "D3.js",
+      "aliases": ["d3", "data visualization library"]
+    }
+  ],
+  "backend_libraries": [
+    {
+      "skill": "Celery",
+      "aliases": ["celery task queue", "async tasks"]
+    },
+    {
+      "skill": "RabbitMQ",
+      "aliases": ["message queue", "message broker"]
+    },
+    {
+      "skill": "Apache Kafka",
+      "aliases": ["kafka", "event streaming"]
+    },
+    {
+      "skill": "gRPC",
+      "aliases": ["grpc protocol", "rpc"]
+    },
+    {
+      "skill": "GraphQL",
+      "aliases": ["graph ql", "graphql api"]
+    },
+    {
+      "skill": "REST API",
+      "aliases": ["restful api", "rest services"]
+    },
+    {
+      "skill": "SOAP",
+      "aliases": ["soap web services"]
+    },
+    {
+      "skill": "WebSockets",
+      "aliases": ["websocket", "real time communication"]
+    },
+    {
+      "skill": "OAuth",
+      "aliases": ["oauth2", "authentication", "authorization"]
+    },
+    {
+      "skill": "JWT",
+      "aliases": ["json web token", "jwt authentication"]
+    }
+  ],
+  "design": [
+    {
+      "skill": "Figma",
+      "aliases": ["figma design", "ui design", "ux design"]
+    },
+    {
+      "skill": "Adobe XD",
+      "aliases": ["adobe xd", "ux design tool"]
+    },
+    {
+      "skill": "Sketch",
+      "aliases": ["sketch design", "ui design"]
+    },
+    {
+      "skill": "Photoshop",
+      "aliases": ["adobe photoshop", "image editing"]
+    },
+    {
+      "skill": "Illustrator",
+      "aliases": ["adobe illustrator", "vector graphics"]
+    },
+    {
+      "skill": "UI/UX Design",
+      "aliases": ["user interface", "user experience", "ux design"]
+    }
+  ],
+  "business": [
+    {
+      "skill": "Agile",
+      "aliases": ["agile methodology", "scrum", "kanban"]
+    },
+    {
+      "skill": "Scrum",
+      "aliases": ["scrum master", "scrum framework"]
+    },
+    {
+      "skill": "Kanban",
+      "aliases": ["kanban board", "kanban method"]
+    },
+    {
+      "skill": "Stakeholder Management",
+      "aliases": ["managing stakeholders", "stakeholder communication"]
+    },
+    {
+      "skill": "Business Analysis",
+      "aliases": ["business analyst", "requirements analysis"]
+    },
+    {
+      "skill": "Product Management",
+      "aliases": ["product owner", "product strategy"]
+    }
+  ]
+}
